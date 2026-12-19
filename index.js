@@ -11,8 +11,9 @@ app.use(express.json());
 
 //file upload as like multer setup using require for data ko media server pe upload loca storage me 
 const imgupload=require("express-fileupload");
-app.use(imgupload());
-
+app.use(imgupload({useTempFiles: true,
+                tempFileDir: "/tmp/"
+                    }));
 //db connect
 const dbconnect=require("./config/db");
 dbconnect();

@@ -2,9 +2,10 @@ const express=require('express');
 const router=express.Router();
 
 //handle require from controller
-const {imageUpload}=require("../controllers/imageUploadctrl");
-
+const {imageUploadlocalmachine,imageUploadoncloudinary}=require("../controllers/imageUploadctrl");
+const {videoUploadoncloudinary}=require("../controllers/videouploadctrl");
 //api route
-router.post("/imageUpload",imageUpload);
-
+router.post("/imageUploadonlocalserver",imageUploadlocalmachine);
+router.post("/imageUploadoncloudinary",imageUploadoncloudinary);
+router.post("/videoUploadoncloudinary",videoUploadoncloudinary);
 module.exports=router;
