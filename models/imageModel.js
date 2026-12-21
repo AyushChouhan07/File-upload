@@ -21,7 +21,7 @@ const imageschema=new mongoose.Schema({
     }
 });
 
-//post middleware before model exports
+//post middleware before model exports for image  and video both 
 imageschema.post("save",async function(doc){
     try{
         console.log("DOC",doc);
